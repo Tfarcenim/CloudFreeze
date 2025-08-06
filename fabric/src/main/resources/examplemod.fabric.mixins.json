@@ -7,7 +7,7 @@
     "mixins": [
     ],
     "client": [
-        "MixinTitleScreen"
+      "tfar.cloudfreeze.mixin.MixinTitleScreen"
     ],
     "server": [
     ],
