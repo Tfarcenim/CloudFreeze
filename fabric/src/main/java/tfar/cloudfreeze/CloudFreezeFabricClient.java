@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -37,9 +38,9 @@ public class CloudFreezeFabricClient implements ClientModInitializer {
                 .then(literal("randomize")
                         .executes(CloudFreezeFabricClient::randomize)
                 )
-                .then(literal("rotate")
-                        .executes(CloudFreezeFabricClient::rotate)
-                )
+             //   .then(literal("rotate")
+             //           .executes(CloudFreezeFabricClient::rotate)
+            //    )
         );
     }
 
@@ -58,13 +59,13 @@ public class CloudFreezeFabricClient implements ClientModInitializer {
     }
 
     static int seedClouds(CommandContext<FabricClientCommandSource> ctx) {
-        CloudFreeze.seed = DoubleArgumentType.getDouble(ctx, "value");
+        CloudFreeze.seed = FloatArgumentType.getFloat(ctx, "value");
         return 1;
     }
 
     static int randomize(CommandContext<FabricClientCommandSource> ctx) {
         CloudFreeze.freeze = true;
-        CloudFreeze.seed = 1000000000 * Math.random();
+        CloudFreeze.seed = (float) (1000000000 * Math.random());
         CloudFreeze.LOG.info("Cloud Seed: {}", CloudFreeze.seed);
         return 1;
     }

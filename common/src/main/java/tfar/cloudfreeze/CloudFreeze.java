@@ -15,10 +15,10 @@ public class CloudFreeze {
     public static final String MOD_NAME = "CloudFreeze";
     public static final Logger LOG = LoggerFactory.getLogger(MOD_NAME);
     static boolean freeze;
-    static double seed;
+    static float seed;
     static float rotation;
 
-    public static double cloudSeed(double original) {
+    public static float cloudSeed(float original) {
         if (freeze) {
             return seed;
         }
