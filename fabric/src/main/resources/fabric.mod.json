@@ -15,8 +15,8 @@
     "icon": "assets/modid/${mod_id}.png",
     "environment": "*",
     "entrypoints": {
-        "main": [
-          "tfar.cloudfreeze.ExampleMod"
+        "client": [
+          "tfar.cloudfreeze.CloudFreezeFabricClient"
         ]
     },
     "mixins": [

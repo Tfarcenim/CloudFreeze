@@ -1,11 +1,9 @@
 package tfar.cloudfreeze;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.math.Axis;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
@@ -23,27 +21,6 @@ public class CloudFreezeForge {
         // This method is invoked by the Forge mod loader when it is ready
         // to load your mod. You can access Forge and Common code in this
         // project.
-
-        // Use Forge to bootstrap the Common mod.
-        CloudFreeze.init();
-
-    }
-
-    static boolean freeze;
-
-    static double seed;
-
-    static float rotation;
-
-    public static double cloudSeed(double original) {
-        if (freeze) {
-            return seed;
-        }
-        return original;
-    }
-
-    public static void rotateClouds(PoseStack poseStack) {
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
     }
 
     void clientCommand(RegisterClientCommandsEvent event) {
@@ -72,24 +49,24 @@ public class CloudFreezeForge {
     }
 
     static int freezeClouds(CommandContext<CommandSourceStack> ctx) {
-        freeze = BoolArgumentType.getBool(ctx, "stop");
+        CloudFreeze.freeze = BoolArgumentType.getBool(ctx, "stop");
         return 1;
     }
 
     static int seedClouds(CommandContext<CommandSourceStack> ctx) {
-        seed = DoubleArgumentType.getDouble(ctx, "value");
+        CloudFreeze.seed = DoubleArgumentType.getDouble(ctx, "value");
         return 1;
     }
 
     static int randomize(CommandContext<CommandSourceStack> ctx) {
-        freeze = true;
-        seed = 1000000000 * Math.random();
-        CloudFreeze.LOG.info("Cloud Seed: {}", seed);
+        CloudFreeze.freeze = true;
+        CloudFreeze.seed = 1000000000 * Math.random();
+        CloudFreeze.LOG.info("Cloud Seed: {}", CloudFreeze.seed);
         return 1;
     }
 
     static int rotate(CommandContext<CommandSourceStack> ctx) {
-        rotation+=90;
+        CloudFreeze.rotation+=90;
         return 1;
     }
 
